@@ -69,3 +69,7 @@ screens/
 people/
 last_chapter_photes/
 _ch5_photos.py
+
+# Teaching copies and NotebookLM sources. Not part of the running app.
+Code abbreviation/
+notebooklm_pack/

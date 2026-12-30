@@ -15,6 +15,7 @@
 /test-results
 /playwright-report
 /blob-report
+/e2e
 
 # next.js
 /.next/
@@ -25,13 +26,16 @@
 
 # misc
 .DS_Store
+Thumbs.db
 *.pem
+*.key
 
 # debug
 npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
 .pnpm-debug.log*
+*.log
 
 # env files (examples stay tracked)
 .env*
@@ -43,3 +47,7 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# editor
+.idea/
+.vscode/
