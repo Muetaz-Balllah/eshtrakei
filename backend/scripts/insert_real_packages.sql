@@ -1,6 +1,7 @@
 -- Insert Spark, LNET, and LTT with their real packages.
 -- Target schema: companies + packages after migration 0013_package_unlimited.
 -- SQLite database used by this project: backend/dev.db
+-- For PostgreSQL hosting, use insert_real_packages.postgres.sql instead.
 --
 -- Notes:
 -- 1. Company phone numbers were not provided, so placeholder numbers are used.

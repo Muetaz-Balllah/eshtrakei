@@ -12,21 +12,27 @@ htmlcov/
 
 # Local database and uploaded files
 *.db
+*.sqlite
+*.sqlite3
 backend/storage/
 
 # Secrets — examples stay tracked
 .env
-.env.local
-.env.*.local
-backend/.env
-frontend/.env
-frontend/.env.local
+.env.*
+!.env.example
 !**/.env.example
+*.pem
+*.key
 
 # Local trial logins. This file contains passwords.
 DEMO-ACCOUNTS.md
 
-# Screenshots taken while checking the app
+# Local Playwright checks currently include the platform admin password.
+frontend/e2e/
+
+# Local run logs, screenshots, and scratch output
+.local-run/
+*.log
 .shot/
 
 # Node / Next.js
@@ -43,6 +49,7 @@ Thumbs.db
 .vscode/
 
 # Graduation documents, dumps, and one-off builders. Not part of the app.
+Final/
 *.doc
 *.docx
 ~$*
