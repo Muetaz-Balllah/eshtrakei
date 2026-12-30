@@ -12,6 +12,7 @@ from backend.enums import CompanyStatus, DurationUnit, PaymentStatus, Subscripti
 from backend.errors import AppError
 from backend.invoices.models import Invoice
 from backend.packages.models import Package
+from backend.packages.services import data_allowance_text
 from backend.payments.models import Payment
 from backend.payments.schemas import PaymentRequest
 from backend.payments.services import get_payment_provider
@@ -77,6 +78,7 @@ def _to_out(db: Session, row: Subscription) -> SubscriptionOut:
         data_allowance=row.data_allowance_snapshot,
         speed=row.speed_snapshot,
         data_gb=_leading_number(row.data_allowance_snapshot),
+        is_unlimited=row.data_allowance_snapshot.strip().lower() in {"unlimited", "غير محدود", "لا محدودة"},
         speed_mbps=_speeds(row.speed_snapshot)[0],
         upload_mbps=_speeds(row.speed_snapshot)[1],
     )
@@ -241,7 +243,7 @@ def _charge(
         return PurchaseResult(payment_status="failed", message="فشلت عملية الدفع")
     end = _end_date(start, package.duration_amount, package.duration_unit)
     duration = _duration_text(package.duration_amount, package.duration_unit)
-    data_text = f"{package.data_gb} GB"
+    data_text = data_allowance_text(package)
     speed_text = f"{package.speed_mbps}/{package.upload_mbps or package.speed_mbps} Mbps"
     subscription = Subscription(
         client_id=client.id,

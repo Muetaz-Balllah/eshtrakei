@@ -110,7 +110,56 @@ def test_packages_coupons_purchase_and_renewal(client: TestClient):
     assert client.get("/api/company/clients", headers=other).json() == []
 
 
+def test_unlimited_package_can_be_created_without_a_data_size(client: TestClient):
+    manager, company_id = _company(client, "شركة بلا حدود", "unlimited@eshtrakei.local")
+    created = client.post(
+        "/api/company/packages",
+        headers=manager,
+        json={
+            "name": "باقة مفتوحة",
+            "price": "80.00",
+            "duration_amount": 30,
+            "duration_unit": "days",
+            "is_unlimited": True,
+            "speed_mbps": 20,
+        },
+    )
+    assert created.status_code == 200, created.text
+    assert created.json()["is_unlimited"] is True
+    assert created.json()["data_gb"] == 0
+
+    rejected = client.post(
+        "/api/company/packages",
+        headers=manager,
+        json={"name": "باقة ناقصة", "price": "40.00", "duration_amount": 7, "duration_unit": "days", "speed_mbps": 8},
+    )
+    assert rejected.status_code == 422
+
+    buyer = client.post(
+        "/api/auth/register",
+        json={"full_name": "زبون مفتوح", "city": "طرابلس", "phone": "091222", "email": "unlimited-buyer@eshtrakei.local", "password": "password1"},
+    )
+    headers = {"Authorization": f"Bearer {buyer.json()['access_token']}"}
+    visible = client.get(f"/api/companies/{company_id}/packages", headers=headers)
+    assert visible.json()[0]["is_unlimited"] is True
+
+    bought = client.post(
+        "/api/subscriptions/purchases",
+        headers=headers,
+        json={
+            "company_id": company_id,
+            "package_id": created.json()["id"],
+            "idempotency_key": "unlimited-buy-0001",
+            "simulated_outcome": "success",
+        },
+    )
+    assert bought.status_code == 200, bought.text
+    assert bought.json()["subscription"]["is_unlimited"] is True
+    assert bought.json()["subscription"]["data_allowance"] == "غير محدود"
+
+
 def test_coupon_larger_than_subscription_charges_nothing(client: TestClient):
+
     manager, company_id = _company(client, "شركة الخصم", "discount@eshtrakei.local")
     created = client.post(
         "/api/company/packages",

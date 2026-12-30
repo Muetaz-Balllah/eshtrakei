@@ -1,8 +1,8 @@
-export function QuotaRing({ totalGb, usedGb = 0 }: { totalGb: number; usedGb?: number }) {
+export function QuotaRing({ totalGb, usedGb = 0, unlimited = false }: { totalGb: number; usedGb?: number; unlimited?: boolean }) {
   const safeTotal = totalGb > 0 ? totalGb : 0;
   const used = Math.min(Math.max(usedGb, 0), safeTotal || 0);
   const remaining = Math.max(safeTotal - used, 0);
-  const ratio = safeTotal === 0 ? 0 : used / safeTotal;
+  const ratio = unlimited ? 1 : safeTotal === 0 ? 0 : used / safeTotal;
   const ticks = 48;
   const active = Math.round(ratio * ticks);
 
@@ -26,9 +26,9 @@ export function QuotaRing({ totalGb, usedGb = 0 }: { totalGb: number; usedGb?: n
       <div className="absolute inset-0 flex flex-col items-center justify-center text-center">
         <span className="text-xs font-medium text-secondary">المتبقي</span>
         <div className="text-[28px] font-extrabold leading-9 text-on-surface" dir="ltr">
-          GB {remaining}
+          {unlimited ? "غير محدود" : `GB ${remaining}`}
         </div>
-        <span className="mt-1 text-[11px] font-semibold text-primary-container">من إجمالي {safeTotal} GB</span>
+        <span className="mt-1 text-[11px] font-semibold text-primary-container">{unlimited ? "غير محدود" : `من إجمالي ${safeTotal} GB`}</span>
       </div>
     </div>
   );

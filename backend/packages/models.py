@@ -18,6 +18,7 @@ class Package(Base):
     duration_amount: Mapped[int] = mapped_column(Integer)
     duration_unit: Mapped[DurationUnit] = mapped_column(Enum(DurationUnit, native_enum=False, length=16))
     data_gb: Mapped[int] = mapped_column(Integer)
+    is_unlimited: Mapped[bool] = mapped_column(Boolean, default=False)
     speed_mbps: Mapped[int] = mapped_column(Integer)
     upload_mbps: Mapped[int] = mapped_column(Integer, default=0)
     is_available: Mapped[bool] = mapped_column(Boolean, default=True)

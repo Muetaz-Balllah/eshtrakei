@@ -6,9 +6,10 @@ import { useParams } from "next/navigation";
 import { RoleShell } from "@/components/shell/role-shell";
 import { cardClass, ghostButton, Icon, primaryButton } from "@/components/ui/ui";
 import { apiFetch, authHeaders } from "@/lib/api";
+import { formatPackageData } from "@/lib/packages";
 import { ar } from "@/messages/ar";
 
-type Package = { id: number; name: string; price: string; duration_amount: number; duration_unit: string; data_gb: number; speed_mbps: number };
+type Package = { id: number; name: string; price: string; duration_amount: number; duration_unit: string; data_gb: number; is_unlimited?: boolean; speed_mbps: number };
 
 export default function ClientPackagesPage() {
   const params = useParams<{ companyId: string }>();
@@ -43,7 +44,7 @@ export default function ClientPackagesPage() {
               </div>
               <div className="rounded-2xl bg-surface-low px-2 py-3 text-center">
                 <Icon name="database" className="text-secondary text-[18px]" />
-                <p className="mt-1 text-xs font-bold" dir="ltr">{row.data_gb} GB</p>
+                <p className="mt-1 text-xs font-bold" dir="ltr">{formatPackageData(row.data_gb, row.is_unlimited)}</p>
               </div>
               <div className="rounded-2xl bg-surface-low px-2 py-3 text-center">
                 <Icon name="speed" className="text-secondary text-[18px]" />

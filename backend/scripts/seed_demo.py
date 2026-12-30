@@ -4,7 +4,6 @@ Safe to run more than once: if the demo client already exists, it leaves the dat
 Existing accounts outside @demo.eshtrakei.local are kept.
 """
 
-import shutil
 from datetime import timedelta
 from decimal import Decimal
 from pathlib import Path
@@ -71,16 +70,25 @@ def _user(db, email: str) -> User:
 
 
 def _assign_avatars(db) -> None:
+    from backend._core.object_storage import object_storage_enabled, put_object
+
     dest_dir = ROOT / "backend" / "storage" / "avatars"
-    dest_dir.mkdir(parents=True, exist_ok=True)
+    use_remote = object_storage_enabled()
+    if not use_remote:
+        dest_dir.mkdir(parents=True, exist_ok=True)
     for email, filename in AVATARS.items():
         source = PEOPLE_DIR / filename
         if not source.is_file():
             raise SystemExit(f"missing portrait {source}")
         user = _user(db, email)
         dest_name = f"user-{user.id}.jpg"
-        shutil.copyfile(source, dest_dir / dest_name)
-        user.avatar_path = f"avatars/{dest_name}"
+        key = f"avatars/{dest_name}"
+        content = source.read_bytes()
+        if use_remote:
+            put_object(key, content, "image/jpeg")
+        else:
+            (dest_dir / dest_name).write_bytes(content)
+        user.avatar_path = key
     db.commit()
 
 
@@ -161,7 +169,7 @@ def _closed_sale(db, client: User, company: Company, package: Package, *, days_a
         package_name_snapshot=package.name,
         price_snapshot=package.price,
         duration_snapshot=f"{package.duration_amount} days",
-        data_allowance_snapshot=f"{package.data_gb} GB",
+        data_allowance_snapshot="غير محدود" if package.is_unlimited else f"{package.data_gb} GB",
         speed_snapshot=f"{package.speed_mbps}/{package.upload_mbps or package.speed_mbps} Mbps",
         created_at=paid_at,
     )

@@ -22,6 +22,7 @@ type Sub = {
   days_remaining: number;
   price: string;
   data_gb: number;
+  is_unlimited?: boolean;
   speed_mbps: number;
   upload_mbps: number;
 };
@@ -162,7 +163,7 @@ export default function ClientHomePage() {
             <h2 className="font-extrabold" dir="ltr">{subscription.package_name} ({subscription.price})</h2>
             <span className="h-6 w-1.5 rounded-full bg-primary-container" />
           </div>
-          <QuotaRing totalGb={subscription.data_gb} />
+          <QuotaRing totalGb={subscription.data_gb} unlimited={subscription.is_unlimited} />
           <div className="flex items-center justify-between rounded-2xl bg-surface-low p-4">
             <div>
               <p className="text-sm text-secondary">{ar.daysLeft}</p>
@@ -179,7 +180,7 @@ export default function ClientHomePage() {
             <div className="rounded-2xl bg-surface-low p-3 text-center">
               <Icon name="bolt" className="text-secondary text-[18px]" />
               <p className="mt-1 text-xs text-secondary">{ar.dataGb}</p>
-              <p className="text-sm font-bold" dir="ltr">GB {subscription.data_gb}</p>
+              <p className="text-sm font-bold" dir="ltr">{subscription.is_unlimited ? ar.unlimited : `GB ${subscription.data_gb}`}</p>
             </div>
           </div>
           {showRenew ? (

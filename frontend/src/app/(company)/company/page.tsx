@@ -6,6 +6,7 @@ import { RoleShell } from "@/components/shell/role-shell";
 import { cardClass, Icon } from "@/components/ui/ui";
 import { apiFetch, apiUrl, authHeaders } from "@/lib/api";
 import { couponExhausted, couponExpired, formatCouponDate } from "@/lib/coupons";
+import { formatPackageData } from "@/lib/packages";
 import { ar } from "@/messages/ar";
 
 type Company = { name: string; description: string; phone: string; balance?: string };
@@ -33,6 +34,7 @@ type Package = {
   name: string;
   price: string;
   data_gb: number;
+  is_unlimited?: boolean;
   speed_mbps: number;
   download_mbps?: number;
   upload_mbps?: number;
@@ -299,7 +301,7 @@ export default function CompanyHomePage() {
               </div>
               <div className="grid grid-cols-2 gap-2 rounded-2xl bg-surface-low p-2.5 text-sm font-bold">
                 <span className="inline-flex items-center gap-2"><Icon name="speed" className="text-secondary text-[18px]" />{row.download_mbps || row.speed_mbps}/{row.upload_mbps || row.speed_mbps}</span>
-                <span className="inline-flex items-center gap-2"><Icon name="data_usage" className="text-primary-container text-[18px]" />{row.data_gb} GB</span>
+                <span className="inline-flex items-center gap-2"><Icon name="data_usage" className="text-primary-container text-[18px]" />{formatPackageData(row.data_gb, row.is_unlimited)}</span>
               </div>
               {insight === row.id ? <p className="text-sm font-bold text-secondary">{ar.consumptionStats}: {row.active_subscribers}</p> : null}
               <div className="flex items-center justify-between">

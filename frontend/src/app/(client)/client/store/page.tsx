@@ -6,11 +6,12 @@ import { RoleShell } from "@/components/shell/role-shell";
 import { BannerCarousel, PromoBanner } from "@/components/ui/banner-carousel";
 import { EmptyState, fieldClass, Icon, Notice } from "@/components/ui/ui";
 import { apiFetch, apiUrl, authHeaders, newIdempotencyKey } from "@/lib/api";
+import { formatPackageData } from "@/lib/packages";
 import { readCompanyId, writeCompanyId } from "@/lib/selected-company";
 import { ar } from "@/messages/ar";
 
 type Company = { id: number; name: string; description: string; phone: string };
-type Package = { id: number; name: string; price: string; data_gb: number; speed_mbps: number; download_mbps?: number; upload_mbps?: number; duration_amount: number; duration_unit: string };
+type Package = { id: number; name: string; price: string; data_gb: number; is_unlimited?: boolean; speed_mbps: number; download_mbps?: number; upload_mbps?: number; duration_amount: number; duration_unit: string };
 type Sub = { company_id: number; status: string };
 
 const icons = ["bolt", "router", "cell_tower", "language"];
@@ -179,7 +180,7 @@ export default function StorePage() {
                 <p className="text-xs text-secondary">{ar.downloadMbps}</p>
               </div>
               <div className="rounded-2xl bg-surface-low p-2.5">
-                <p className="font-extrabold" dir="ltr">{row.data_gb} GB</p>
+                <p className="font-extrabold" dir="ltr">{formatPackageData(row.data_gb, row.is_unlimited)}</p>
                 <p className="text-xs text-secondary">{ar.dataGb}</p>
               </div>
               <div className="rounded-2xl bg-surface-low p-2.5">
@@ -214,7 +215,7 @@ export default function StorePage() {
             <div className="rounded-2xl bg-surface-low p-4">
               <div className="flex justify-between text-sm"><span className="text-secondary">{ar.packages}</span><span className="font-bold text-primary">{company?.name}</span></div>
               <div className="mt-1 flex justify-between"><h3 className="font-extrabold">{open.name}</h3><span className="font-extrabold text-primary-container">{open.price} {ar.currency}</span></div>
-              <p className="mt-2 text-sm text-secondary">{open.speed_mbps} Mbps • {open.data_gb} GB</p>
+              <p className="mt-2 text-sm text-secondary">{open.speed_mbps} Mbps • {formatPackageData(open.data_gb, open.is_unlimited)}</p>
             </div>
             <label className="flex flex-col gap-1.5 text-sm font-bold text-secondary">
               {ar.couponCode}

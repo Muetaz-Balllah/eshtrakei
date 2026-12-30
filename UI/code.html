@@ -1,0 +1,139 @@
+<!DOCTYPE html><html dir="rtl" lang="ar"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" name="viewport">
+<title>أهلاً بك في عالم الإنترنت الموحد</title>
+<!-- Google Fonts: Cairo for clean, modern Arabic typography -->
+<link href="https://fonts.googleapis.com" rel="preconnect">
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+<!-- Tailwind CSS v3 with forms and container-queries plugins -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Tailwind Configuration -->
+<script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            navy: {
+              DEFAULT: '#1a2b4c',
+              light: '#243a63',
+              dark: '#111d35',
+            },
+            brandOrange: {
+              DEFAULT: '#f58220',
+              light: '#ff9a42',
+            },
+            surface: '#f8f9ff',
+          },
+          fontFamily: {
+            cairo: ['Cairo', 'system-ui', '-apple-system', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+<style data-purpose="typography-and-base">
+    body {
+      font-family: 'Cairo', system-ui, -apple-system, sans-serif;
+      background-color: #f8f9ff;
+      color: #1a2b4c;
+      -webkit-font-smoothing: antialiased;
+    }
+  </style>
+<style data-purpose="card-shadows-and-effects">
+    .soft-card-shadow {
+      box-shadow: 0 10px 30px -5px rgba(26, 43, 76, 0.08), 0 4px 12px -2px rgba(26, 43, 76, 0.04);
+    }
+    .cta-shadow {
+      box-shadow: 0 10px 25px -4px rgba(26, 43, 76, 0.35);
+    }
+  </style>
+</head>
+<body class="bg-surface min-h-screen flex justify-center items-start sm:items-center sm:py-6">
+<!-- BEGIN: MobileScreenContainer -->
+<!-- Main mobile iOS frame container -->
+<div class="w-full max-w-[430px] min-h-screen sm:min-h-[844px] sm:rounded-[40px] bg-surface sm:border-[6px] sm:border-white sm:shadow-2xl flex flex-col justify-between overflow-hidden relative" data-purpose="mobile-welcome-screen">
+<!-- Subtle background decorative glow -->
+<div class="absolute -top-24 -left-24 w-64 h-64 bg-brandOrange/10 rounded-full blur-3xl pointer-events-none"></div>
+<div class="absolute top-1/3 -right-24 w-64 h-64 bg-navy/5 rounded-full blur-3xl pointer-events-none"></div>
+<!-- BEGIN: TopStatusAndBrand -->
+<header class="w-full px-6 pt-3 pb-2 z-10">
+<!-- iOS Decorative Status Bar -->
+<div class="flex items-center justify-between text-navy text-xs font-bold mb-6" data-purpose="ios-status-bar" dir="ltr">
+<span class="tracking-tight">10:39</span>
+<div class="flex items-center gap-1.5">
+<!-- Signal Bars -->
+<svg class="w-4 h-3.5 text-navy" fill="currentColor" viewBox="0 0 18 14">
+<rect height="4" rx="1" width="3" x="0" y="10"></rect>
+<rect height="7" rx="1" width="3" x="5" y="7"></rect>
+<rect height="10" rx="1" width="3" x="10" y="4"></rect>
+<rect height="14" rx="1" width="3" x="15" y="0"></rect>
+</svg>
+<!-- Wi-Fi Icon -->
+<svg class="w-4 h-3.5 text-navy" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" viewBox="0 0 24 24">
+<path d="M5 12.55a11 11 0 0 1 14.08 0"></path>
+<path d="M1.42 9a16 16 0 0 1 21.16 0"></path>
+<path d="M8.53 16.11a6 6 0 0 1 6.95 0"></path>
+<line x1="12" x2="12.01" y1="20" y2="20"></line>
+</svg>
+<!-- Battery Icon -->
+<div class="flex items-center">
+<div class="w-6 h-3 border border-navy/40 rounded-[3px] p-[1.5px] flex items-center">
+<div class="w-full h-full bg-navy rounded-[1px]"></div>
+</div>
+<div class="w-[2px] h-1.5 bg-navy/40 rounded-r-sm ml-[1px]"></div>
+</div>
+</div>
+</div>
+<!-- Subtle Brand Mark & Platform Badge -->
+
+</header>
+<!-- END: TopStatusAndBrand -->
+<!-- BEGIN: MainWelcomeContent -->
+<main class="flex-1 flex flex-col justify-center px-6 py-6 z-10">
+<!-- BEGIN: HeroVisualCard -->
+<!-- Clean, minimal central visual focal point representing unified internet connectivity -->
+<section class="w-full bg-white rounded-3xl p-8 soft-card-shadow border border-slate-100/80 mb-10 relative overflow-hidden" data-purpose="hero-illustration-card">
+<!-- Decorative top-right orange accent bar -->
+<div class="absolute top-0 right-6 w-12 h-1 bg-brandOrange rounded-b-full"></div>
+<!-- Central Visual Composition -->
+<div class="flex flex-col items-center"><img src="https://lh3.googleusercontent.com/aida-public/AB6AXuCUipWr_Pr338OeDP5HkN3G41hbQF-aQnsiPHigKpBI9Wm1ycOSJX9SsFki4_A2qtzPpUy9LIrfnsRFlWR56xvgI4pcUli6uBVy_bda7L837nPSkfntTT9UZTsSN5B6PM46RxwSLM89pY0kg0QnO2ePPyr3MWjFSN_RQUZJIpnWCDNc438tGTS0RoQvkJ0wQKRm70n0dq5442LZunXG5THMAESBugRoYMeI8Vn6S8sl" alt="شخص يتصفح الإنترنت على الهاتف" class="w-full max-w-[240px] h-auto object-contain mx-auto rounded-2xl"></div>
+</section>
+<!-- END: HeroVisualCard -->
+<!-- BEGIN: WelcomeTypography -->
+<section class="text-center px-2" data-purpose="welcome-headline-and-subtitle">
+<h1 class="text-[26px] font-extrabold text-navy leading-snug mb-3">
+          أهلاً بك في عالم الإنترنت الموحد
+        </h1>
+<p class="text-sm font-medium text-slate-500 leading-relaxed">
+          أدر جميع اشتراكاتك، باقاتك، ومدفوعاتك مع مختلف مزودي الخدمة من مكان واحد بكل سهولة وأمان
+        </p>
+</section>
+<!-- END: WelcomeTypography -->
+</main>
+<!-- END: MainWelcomeContent -->
+<!-- BEGIN: BottomCallToAction -->
+<footer class="w-full px-6 pb-8 pt-2 z-10">
+<!-- Primary CTA Button -->
+<button class="w-full bg-navy hover:bg-navy-light active:scale-[0.99] transition-all text-white font-bold text-base py-4 rounded-2xl cta-shadow flex items-center justify-center gap-2.5" data-purpose="primary-continue-cta" type="button">
+<span>متابعة</span>
+<!-- Subtle Left Arrow Icon for RTL -->
+<svg class="w-5 h-5 text-brandOrange" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" viewBox="0 0 24 24">
+<line x1="19" x2="5" y1="12" y2="12"></line>
+<polyline points="12 19 5 12 12 5"></polyline>
+</svg>
+</button>
+<!-- Secondary Login Link -->
+<p class="text-center text-xs font-medium text-slate-500 mt-4">
+        لديك حساب بالفعل؟
+        <a class="text-navy font-bold hover:text-brandOrange transition-colors underline-offset-4 hover:underline mr-1" href="#login">
+          تسجيل الدخول
+        </a>
+</p>
+</footer>
+<!-- END: BottomCallToAction -->
+</div>
+<!-- END: MobileScreenContainer -->
+
+
+</body></html>

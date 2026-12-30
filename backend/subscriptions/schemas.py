@@ -37,6 +37,7 @@ class SubscriptionOut(BaseModel):
     data_allowance: str
     speed: str
     data_gb: int
+    is_unlimited: bool = False
     speed_mbps: int
     upload_mbps: int = 0
 

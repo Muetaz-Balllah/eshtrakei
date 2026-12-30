@@ -11,6 +11,10 @@ from backend.subscriptions.models import Subscription
 from backend.utils import libya_today, quantize_money, utc_now
 
 
+def data_allowance_text(row: Package) -> str:
+    return "غير محدود" if row.is_unlimited else f"{row.data_gb} GB"
+
+
 def to_out(row: Package) -> PackageOut:
     return PackageOut(
         id=row.id,
@@ -20,6 +24,7 @@ def to_out(row: Package) -> PackageOut:
         duration_amount=row.duration_amount,
         duration_unit=row.duration_unit,
         data_gb=row.data_gb,
+        is_unlimited=bool(row.is_unlimited),
         speed_mbps=row.speed_mbps,
         download_mbps=row.speed_mbps,
         upload_mbps=row.upload_mbps or row.speed_mbps,
@@ -62,7 +67,8 @@ def create_package(db: Session, company_id: int, body: PackageBody) -> PackageOu
         price=quantize_money(body.price),
         duration_amount=body.duration_amount,
         duration_unit=DurationUnit.days,
-        data_gb=body.data_gb,
+        data_gb=body.data_gb or 0,
+        is_unlimited=body.is_unlimited,
         speed_mbps=body.download_mbps or body.speed_mbps or 0,
         upload_mbps=body.upload_mbps or body.download_mbps or body.speed_mbps or 0,
         is_available=True,
@@ -88,7 +94,8 @@ def update_package(db: Session, company_id: int, package_id: int, body: PackageB
     row.price = quantize_money(body.price)
     row.duration_amount = body.duration_amount
     row.duration_unit = DurationUnit.days
-    row.data_gb = body.data_gb
+    row.data_gb = body.data_gb or 0
+    row.is_unlimited = body.is_unlimited
     row.speed_mbps = body.download_mbps or body.speed_mbps or row.speed_mbps
     row.upload_mbps = body.upload_mbps or row.speed_mbps
     row.updated_at = utc_now()
